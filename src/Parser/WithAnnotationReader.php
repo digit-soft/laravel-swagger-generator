@@ -206,7 +206,10 @@ trait WithAnnotationReader
     protected function annotationReader(): Reader
     {
         if (! isset($this->_annotationReader)) {
-            AnnotationRegistry::registerLoader('class_exists');
+            // Removed in doctrine/annotations 2.0, which autoloads annotation classes by itself
+            if (method_exists(AnnotationRegistry::class, 'registerLoader')) {
+                AnnotationRegistry::registerLoader('class_exists');
+            }
             $ignored = config('swagger-generator.ignoredAnnotationNames', []);
             foreach ($ignored as $item) {
                 AnnotationReader::addGlobalIgnoredName($item);
